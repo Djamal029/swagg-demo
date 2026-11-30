@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr" data-theme="marine">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Swagg de Paname · Démo animée</title>
+<meta name="description" content="Une vente du début à la fin dans le logiciel de Swagg de Paname : scan du code-barres, catalogue par catégorie et par marque, disponibilité dans les deux boutiques, remise, paiement MTN MoMo et espèces, ticket, puis le tableau de bord du gérant.">
+<meta property="og:title" content="Swagg de Paname · Démo animée du logiciel de gestion">
+<meta property="og:description" content="Une vente du début à la fin, puis ce que voit le gérant. Données fictives.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314213d'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='20' fill='%23ff6b5b'%3E%E2%99%A0%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="film.css">
+<script src="theme.js"></script>
+</head>
+<body class="film">
+<header class="top">
+  <a class="logo" href="index.html"><b>Swagg <i>de Paname</i></b><span>Logiciel de gestion · démo animée</span></a>
+  <div class="themes" role="group" aria-label="Thème de couleur" style="margin-left:auto">
+    <button type="button" class="sw" data-set-theme="minuit" aria-label="Thème Minuit" title="Minuit"><i style="--a:#0b0b0c;--b:#ffffff;--c:#c6f432"></i></button>
+    <button type="button" class="sw" data-set-theme="marine" aria-label="Thème Marine" title="Marine"><i style="--a:#14213d;--b:#f4ede0;--c:#ff6b5b"></i></button>
+    <button type="button" class="sw" data-set-theme="foret" aria-label="Thème Forêt" title="Forêt"><i style="--a:#1f3d2b;--b:#e8dcc4;--c:#8b5cf6"></i></button>
+  </div>
+</header>
+
+<main class="film-main">
+  <div class="viewport" id="viewport">
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="win" id="win">
+        <div class="win-bar"><i></i><i></i><i></i><span id="win-title">Swagg de Paname · Marcory · Caisse · Inès</span><em class="sync">● En ligne</em></div>
+        <div class="win-body">
+          <aside class="side">
+            <b class="side-logo">Swagg <i>Paname</i></b>
+            <span class="nav on" id="nav-caisse">Caisse</span>
+            <span class="nav">Stock</span>
+            <span class="nav">Fournisseurs</span>
+            <span class="nav" id="nav-dash">Tableau de bord</span>
+            <span class="nav" id="nav-point">Point de caisse</span>
+            <span class="side-user" id="side-user">Inès · vendeuse</span>
+          </aside>
+
+          <section class="scr" id="scr-caisse">
+            <div class="cat">
+              <div class="toolbar"><div class="search">Rechercher un article</div><span class="qr-btn" id="qr-btn">▥ Scanner le code-barres</span></div>
+              <div class="tabs">
+                <span class="tab on" id="tab-all">Tout</span><span class="tab">T-shirts</span><span class="tab">Sweats</span><span class="tab" id="tab-chem">Casquettes</span><span class="tab">Jeans</span><span class="tab" id="tab-shoes">Chaussures</span><span class="tab">Sacs</span>
+              </div>
+              <div class="brands-wrap">
+                <div class="brands" id="br-all"><small>Toutes les marques · créations Swagg de Paname et grandes marques</small></div>
+                <div class="brands" id="br-chem"><small>Marque</small><span class="brand on" id="bc-all">Toutes</span><span class="brand" id="bc-zara">Swagg de Paname</span><span class="brand">Nike</span><span class="brand">Adidas</span></div>
+                <div class="brands" id="br-shoes"><small>Marque</small><span class="brand on" id="bs-all">Toutes</span><span class="brand" id="bs-nike">Nike</span><span class="brand">Adidas</span><span class="brand">Atelier Treichville</span></div>
+              </div>
+              <div class="grids"><div class="grid" id="g-all"><div class="pc"><img src="img/hoodie-bleu.jpg" alt=""><div class="pc-b"><small>Swagg de Paname</small><b>Sweat à capuche Paname</b><em>25 000</em><span class="av"><span><i class="g"></i>En rayon 5</span><span><i class="g"></i>Réserve 3</span></span></div></div><div class="pc"><img src="img/tshirt-blanc.jpg" alt=""><div class="pc-b"><small>Swagg de Paname</small><b>T-shirt « Paname »</b><em>8 000</em><span class="av"><span><i class="g"></i>En rayon 14</span><span><i class="g"></i>Réserve 10</span></span></div></div><div class="pc"><img src="img/jean.jpg" alt=""><div class="pc-b"><small>Levi's</small><b>Jean slim brut</b><em>18 000</em><span class="av"><span><i class="g"></i>En rayon 4</span><span><i class="g"></i>Réserve 2</span></span></div></div><div class="pc"><img src="img/baskets-blanches.jpg" alt=""><div class="pc-b"><small>Adidas</small><b>Baskets toile blanches</b><em>30 000</em><span class="av"><span><i class="g"></i>En rayon 3</span><span><i class="g"></i>Réserve 1</span></span></div></div><div class="pc"><img src="img/baskets-basket.jpg" alt=""><div class="pc-b"><small>Nike</small><b>Baskets de basket</b><em>55 000</em><span class="av"><span><i class="r"></i>Rupture</span><span><i class="r"></i>Réserve 0</span></span></div></div><div class="pc"><img src="img/casquette-marine.jpg" alt=""><div class="pc-b"><small>Swagg de Paname</small><b>Casquette marine</b><em>8 000</em><span class="av"><span><i class="g"></i>En rayon 6</span><span><i class="g"></i>Réserve 4</span></span></div></div><div class="pc"><img src="img/hoodie-zip.jpg" alt=""><div class="pc-b"><small>Adidas</small><b>Sweat zippé gris</b><em>28 000</em><span class="av"><span><i class="g"></i>En rayon 2</span><span><i class="g"></i>Réserve 1</span></span></div></div><div class="pc"><img src="img/tshirt-tiedye.jpg" alt=""><div class="pc-b"><small>Swagg de Paname</small><b>T-shirt tie-dye</b><em>9 000</em><span class="av"><span><i class="g"></i>En rayon 7</span><span><i class="r"></i>Réserve 0</span></span></div></div></div><div class="grid" id="g-chem"><div class="pc"><img src="img/casquette-marine.jpg" alt=""><div class="pc-b"><small>Swagg de Paname</small><b>Casquette marine</b><em>8 000</em><span class="av"><span><i class="g"></i>En rayon 6</span><span><i class="g"></i>Réserve 4</span></span></div></div><div class="pc"><img src="img/casquette-carreaux.jpg" alt=""><div class="pc-b"><small>Nike</small><b>Casquette à carreaux</b><em>10 000</em><span class="av"><span><i class="g"></i>En rayon 3</span><span><i class="g"></i>Réserve 2</span></span></div></div></div><div class="grid" id="g-chem-zara"><div class="pc" id="c-chem"><img src="img/casquette-marine.jpg" alt=""><div class="pc-b"><small>Swagg de Paname</small><b>Casquette marine</b><em>8 000</em><span class="av"><span><i class="g"></i>En rayon 6</span><span><i class="g"></i>Réserve 4</span></span></div></div></div><div class="grid" id="g-shoes"><div class="pc"><img src="img/baskets-basket.jpg" alt=""><div class="pc-b"><small>Nike</small><b>Baskets de basket</b><em>55 000</em><span class="av"><span><i class="r"></i>Rupture</span><span><i class="r"></i>Réserve 0</span></span></div></div><div class="pc"><img src="img/baskets-blanches.jpg" alt=""><div class="pc-b"><small>Adidas</small><b>Baskets toile blanches</b><em>30 000</em><span class="av"><span><i class="g"></i>En rayon 3</span><span><i class="g"></i>Réserve 1</span></span></div></div><div class="pc"><img src="img/sandales-cuir.jpg" alt=""><div class="pc-b"><small>Atelier Treichville</small><b>Claquettes cuir</b><em>12 000</em><span class="av"><span><i class="g"></i>En rayon 5</span><span><i class="g"></i>Réserve 2</span></span></div></div></div><div class="grid" id="g-shoes-nike"><div class="pc" id="c-nike"><img src="img/baskets-basket.jpg" alt=""><div class="pc-b"><small>Nike</small><b>Baskets de basket</b><em>55 000</em><span class="av"><span><i class="r"></i>Rupture</span><span><i class="r"></i>Réserve 0</span></span></div></div></div></div>
+
+              <!-- scan du code-barres à la douchette -->
+              <div class="scanner" id="scanner">
+                <div class="cam"><div class="label"><b>SWAGG DE PANAME</b><small>Sweat à capuche Paname · L · Bleu ciel</small><svg viewBox="0 0 113 76" id="bar-svg" shape-rendering="crispEdges"><rect width="113" height="76" fill="#fff"/><g fill="#111"><rect x="9" y="4" width="1" height="62"/><rect x="11" y="4" width="1" height="62"/><rect x="15" y="4" width="2" height="56"/><rect x="18" y="4" width="1" height="56"/><rect x="22" y="4" width="2" height="56"/><rect x="25" y="4" width="1" height="56"/><rect x="27" y="4" width="2" height="56"/><rect x="31" y="4" width="2" height="56"/><rect x="34" y="4" width="1" height="56"/><rect x="37" y="4" width="3" height="56"/><rect x="43" y="4" width="2" height="56"/><rect x="46" y="4" width="1" height="56"/><rect x="48" y="4" width="2" height="56"/><rect x="52" y="4" width="2" height="56"/><rect x="55" y="4" width="1" height="62"/><rect x="57" y="4" width="1" height="62"/><rect x="59" y="4" width="3" height="56"/><rect x="64" y="4" width="1" height="56"/><rect x="66" y="4" width="3" height="56"/><rect x="71" y="4" width="1" height="56"/><rect x="73" y="4" width="3" height="56"/><rect x="78" y="4" width="1" height="56"/><rect x="80" y="4" width="3" height="56"/><rect x="85" y="4" width="1" height="56"/><rect x="87" y="4" width="2" height="56"/><rect x="91" y="4" width="2" height="56"/><rect x="94" y="4" width="2" height="56"/><rect x="98" y="4" width="2" height="56"/><rect x="101" y="4" width="1" height="62"/><rect x="103" y="4" width="1" height="62"/></g><text x="2" y="72" font-size="9" font-family="monospace" fill="#111">2</text><text x="15" y="72" font-size="9" font-family="monospace" fill="#111" textLength="38">001001</text><text x="61" y="72" font-size="9" font-family="monospace" fill="#111" textLength="38">000011</text></svg><span class="price">25 000 FCFA</span></div><i class="laser" id="laser"></i></div>
+                <p id="scan-msg">Passez la douchette sur l'étiquette</p>
+              </div>
+
+              <!-- choix taille / couleur -->
+              <div class="picker" id="pk-robe">
+                <img src="img/hoodie-bleu.jpg" alt="">
+                <div><small class="pk-brand">Swagg de Paname</small><b>Sweat à capuche Paname</b><em class="pk-found" id="pk-found">✓ Trouvée par le code-barres</em>
+                  <small>Taille</small><div class="opts"><span>M</span><span id="pr-m">L</span><span>XL</span></div>
+                  <small>Couleur</small><div class="opts"><span id="pr-vio">Bleu ciel</span><span>Noir</span><span>Crème</span></div>
+                  <div class="pk-stock">En rayon : <b>5</b> · Réserve : <b>3</b></div>
+                  <span class="pk-add" id="pr-add">Ajouter au panier</span></div>
+              </div>
+              <div class="picker" id="pk-chem">
+                <img src="img/casquette-marine.jpg" alt="">
+                <div><small class="pk-brand">Swagg de Paname</small><b>Casquette marine</b>
+                  <small>Taille</small><div class="opts"><span id="pc-l">Taille unique</span></div>
+                  <small>Couleur</small><div class="opts"><span id="pc-beige">Marine</span><span>Noir</span></div>
+                  <div class="pk-stock">En rayon : <b>6</b> · Réserve : <b>4</b></div>
+                  <span class="pk-add" id="pc-add">Ajouter au panier</span></div>
+              </div>
+              <div class="transfer" id="transfer"><b>Réservation enregistrée</b><span>Baskets de basket Nike, pointure 43 · arrivage prévu le 5 décembre</span><span>Le client sera appelé dès l'arrivée de la commande</span></div>
+            </div>
+
+            <div class="cart">
+              <div class="cart-h"><b>Panier</b><span>Vente SP-0418</span></div>
+              <div class="lines">
+                <div class="line" id="l1"><img src="img/hoodie-bleu.jpg" alt=""><div><b>Sweat à capuche Paname</b><small>L · Bleu ciel</small></div><span class="num">25 000</span></div>
+                <div class="line" id="l2"><img src="img/casquette-marine.jpg" alt=""><div><b>Casquette marine</b><small>Taille unique · Marine</small></div><span class="num">8 000</span></div>
+              </div>
+              <div class="sum">
+                <div><span>Sous-total</span><b class="num" id="subtotal">0</b></div>
+                <div class="rem"><span>Remise <em id="rem-btn">en FCFA</em></span><b class="num" id="rem">0</b></div>
+                <div class="minok" id="minok">✓ Au-dessus du prix minimum (27 500)</div>
+                <div class="total"><span>Total</span><b class="num" id="total">0</b></div>
+              </div>
+              <div class="pay">
+                <div class="modes">
+                  <span class="mode" style="--h:#7bd88f" id="m-esp">Espèces</span>
+                  <span class="mode" style="--h:#ff9f43" id="m-om">Orange Money</span>
+                  <span class="mode" style="--h:#f2d04b">MTN MoMo</span>
+                  <span class="mode" style="--h:#5fa8ff">Moov Money</span>
+                  <span class="mode" style="--h:#5fd4c4">Wave</span>
+                </div>
+                <div class="payline" id="p1"><span><i style="--h:#ff9f43"></i>Orange Money · réf. <em id="ref">…</em></span><b class="num">15 000</b></div>
+                <div class="payline" id="p2"><span><i style="--h:#7bd88f"></i>Espèces reçues</span><b class="num" id="cash">0</b></div>
+                <div class="rest"><span id="rest-l">Reste à payer</span><b class="num" id="rest">0</b></div>
+                <div class="change" id="change"><span>Monnaie à rendre</span><b class="num" id="chg">0</b></div>
+              </div>
+              <span class="validate" id="validate">Valider la vente</span>
+            </div>
+          </section>
+
+          <section class="scr" id="scr-dash">
+            <div class="dash-h"><div><p class="eyebrow">Tableau de bord · aujourd'hui</p><h3>Swagg de Paname, Marcory</h3></div><span class="live">● en direct</span></div>
+            <div class="kpis">
+              <div class="kpi"><small>Ventes du jour</small><b class="num" id="k-ca">312 000</b><em>FCFA</em></div>
+              <div class="kpi"><small>Marge sur les ventes</small><b class="num" id="k-marge">141 500</b><em>prix de vente − prix de revient</em></div>
+              <div class="kpi"><small>Tickets du jour</small><b class="num" id="k-b1">17</b><em>ventes</em></div>
+              <div class="kpi"><small>Articles en rupture</small><b class="num" id="k-b2">2</b><em>à recommander</em></div>
+            </div>
+            <div class="dash-grid">
+              <div class="panel">
+                <h4>Ventes par caissier</h4>
+                <div class="hbars">
+                  <div><span>Inès</span><div class="hb"><i id="v-awa" style="--w:80%"></i></div><b class="num" id="v-awa-n">118 000</b></div>
+                  <div><span>Moussa</span><div class="hb"><i style="--w:71.6%"></i></div><b class="num">106 000</b></div>
+                  <div><span>Kevin</span><div class="hb"><i style="--w:59.5%"></i></div><b class="num">88 000</b></div>
+                  
+                </div>
+              </div>
+              <div class="panel">
+                <h4>Encaissé par mode de paiement</h4>
+                <div class="hbars modesbars">
+                  <div><span><i style="--h:#7bd88f"></i>Espèces</span><div class="hb"><i id="mo-esp" style="--w:89%;--h:#7bd88f"></i></div><b class="num" id="mo-esp-n">120 500</b></div>
+                  <div><span><i style="--h:#ff9f43"></i>Orange Money</span><div class="hb"><i id="mo-om" style="--w:47.2%;--h:#ff9f43"></i></div><b class="num" id="mo-om-n">64 000</b></div>
+                  <div><span><i style="--h:#f2d04b"></i>MTN MoMo</span><div class="hb"><i id="mo-mtn" style="--w:30.3%;--h:#f2d04b"></i></div><b class="num" id="mo-mtn-n">41 000</b></div>
+                  <div><span><i style="--h:#5fa8ff"></i>Moov Money</span><div class="hb"><i style="--w:9.2%;--h:#5fa8ff"></i></div><b class="num">12 500</b></div>
+                  <div><span><i style="--h:#5fd4c4"></i>Wave</span><div class="hb"><i style="--w:54.6%;--h:#5fd4c4"></i></div><b class="num">74 000</b></div>
+                </div>
+              </div>
+              <div class="panel">
+                <h4>Meilleures ventes du jour</h4>
+                <div class="tops">
+                  <div><img src="img/tshirt-blanc.jpg" alt=""><span>T-shirt « Paname » <small>Swagg de Paname</small></span><b>9</b></div>
+                  <div><img src="img/hoodie-bleu.jpg" alt=""><span>Sweat à capuche Paname <small>Swagg de Paname</small></span><b id="top-robe">5</b></div>
+                  <div><img src="img/casquette-marine.jpg" alt=""><span>Casquette marine <small>Swagg de Paname</small></span><b>4</b></div>
+                </div>
+              </div>
+              <div class="panel">
+                <h4>Ventes des 7 derniers jours</h4>
+                <div class="week" id="week">
+                  <div><i class="b1" style="--v:58%"></i><i class="b2" style="--v:44%"></i><span>lun.</span></div>
+                  <div><i class="b1" style="--v:63%"></i><i class="b2" style="--v:41%"></i><span>mar.</span></div>
+                  <div><i class="b1" style="--v:51%"></i><i class="b2" style="--v:49%"></i><span>mer.</span></div>
+                  <div><i class="b1" style="--v:70%"></i><i class="b2" style="--v:52%"></i><span>jeu.</span></div>
+                  <div><i class="b1" style="--v:76%"></i><i class="b2" style="--v:57%"></i><span>ven.</span></div>
+                  <div><i class="b1" style="--v:96%"></i><i class="b2" style="--v:71%"></i><span>sam.</span></div>
+                  <div><i class="b1" id="today-b1" style="--v:72%"></i><i class="b2" style="--v:54%"></i><span>auj.</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="scr" id="scr-point">
+            <div class="dash-h"><div><p class="eyebrow">Point de caisse · Marcory · ce soir</p><h3>Attendu et compté, mode par mode</h3></div></div>
+            <table class="pt">
+              <thead><tr><th>Mode</th><th>Attendu</th><th>Compté</th><th>Écart</th></tr></thead>
+              <tbody>
+                <tr><td><i style="--h:#7bd88f"></i>Espèces</td><td class="num">135 500</td><td class="num" id="c1">…</td><td class="num" id="e1"></td></tr>
+                <tr><td><i style="--h:#ff9f43"></i>Orange Money</td><td class="num">79 000</td><td class="num" id="c2">…</td><td class="num" id="e2"></td></tr>
+                <tr><td><i style="--h:#f2d04b"></i>MTN MoMo</td><td class="num">41 000</td><td class="num" id="c3">…</td><td class="num" id="e3"></td></tr>
+                <tr><td><i style="--h:#5fa8ff"></i>Moov Money</td><td class="num">12 500</td><td class="num" id="c4">…</td><td class="num" id="e4"></td></tr>
+                <tr><td><i style="--h:#5fd4c4"></i>Wave</td><td class="num">74 000</td><td class="num" id="c5">…</td><td class="num" id="e5"></td></tr>
+              </tbody>
+              <tfoot><tr><td>Total</td><td class="num">342 000</td><td class="num" id="ctot">…</td><td class="num" id="etot"></td></tr></tfoot>
+            </table>
+            <p class="pt-note" id="pt-note">Écart de 500 FCFA en espèces : le gérant le voit tout de suite et demande une explication.</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="printer" id="printer"><div class="slot"></div>
+        <div class="ticket" id="ticket">
+          <b>SWAGG DE PANAME</b><small>Cours Lamartine · Marcory</small><small>30/11/2026 16:42 · SP-0418 · Inès</small>
+          <hr><p><span>Sweat Paname L Bleu ciel</span><span>25 000</span></p><p><span>Casquette marine</span><span>8 000</span></p><p><span>Remise</span><span>−3 000</span></p>
+          <hr><p class="tt"><span>TOTAL</span><span>30 000</span></p><p><span>Orange Money</span><span>15 000</span></p><p><span>Espèces reçues</span><span>20 000</span></p><p><span>Monnaie rendue</span><span>5 000</span></p>
+          <hr><small>Merci de votre visite</small>
+        </div>
+      </div>
+
+      <div class="saved" id="saved">
+        <b>✓ Vente SP-0418 enregistrée</b>
+        <span>Stock : Sweat Paname L Bleu ciel <em>5 → 4</em> · Casquette marine <em>6 → 5</em></span>
+        <span>Envoyée au tableau de bord du gérant</span>
+      </div>
+
+      <div class="card-title" id="ct-intro">
+        <p class="eyebrow"><b>✦</b> Une vente chez Swagg de Paname</p>
+        <h2>Pourquoi un logiciel ?</h2>
+        <ul>
+          <li id="why1">Trouver un article en deux secondes : code-barres, catégorie, marque.</li>
+          <li id="why2">Savoir tout de suite s'il en reste, en rayon ou en réserve, et réserver ce qui manque.</li>
+          <li id="why3">Chaque franc rangé par mode de paiement, sans erreur de monnaie.</li>
+          <li id="why4">Le gérant voit tout : ventes, marge, caissiers et point de caisse.</li>
+        </ul>
+      </div>
+      <div class="card-title" id="ct-outro">
+        <p class="eyebrow"><b>♣</b> En résumé</p>
+        <h2>Une vente en une minute,<br><em>tout est tracé</em>.</h2>
+        <p>Article scanné, disponibilité en rayon et en réserve, réservation, remise contrôlée, paiement mixte, monnaie calculée, ticket, stock à jour, et le gérant informé en direct.</p>
+      </div>
+
+      <div class="cursor" id="cursor"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M4 2l15 9-7 1.6L8.6 20z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg><i id="ring"></i></div>
+    </div>
+  </div>
+
+  <div class="captions" aria-live="polite">
+    <span class="cap-k" id="cap-k">Introduction</span>
+    <p id="cap">Pourquoi un logiciel pour les boutiques Black Jack ?</p>
+  </div>
+  <div class="controls">
+    <button type="button" class="btn primary" id="play" aria-pressed="true">❚❚ Pause</button>
+    <button type="button" class="btn" id="restart">↺ Revoir</button>
+    <div class="progress"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position dans la démo"></div>
+    <button type="button" class="btn" id="speed" aria-label="Vitesse">1×</button>
+  </div>
+  <nav class="chapters" id="chapters" aria-label="Étapes"></nav>
+</main>
+<footer class="foot">
+  <span>Swagg de Paname · démonstration, données fictives · logiciel pour ordinateur Windows, Mac ou Linux</span>
+  <details><summary>Crédits photos</summary><ul class="credits"><li><a href="https://www.flickr.com/photos/80355549@N00/28356099975" target="_blank" rel="noopener">2016-06-30_4668i_vlisco</a>, lblanchard, BY-SA 2.0</li><li><a href="https://www.flickr.com/photos/80355549@N00/28356100185" target="_blank" rel="noopener">2016-06-30_4666i_vlisco</a>, lblanchard, BY-SA 2.0</li><li><a href="https://www.flickr.com/photos/11597293@N00/48145980407" target="_blank" rel="noopener">Linen Shirt in Oyster</a>, kellyhogaboom, BY-SA 2.0</li><li><a href="https://www.flickr.com/photos/15304975@N03/3779778868" target="_blank" rel="noopener">0 - A really big polo shirt</a>, LaMenta3, BY-SA 2.0</li><li><a href="https://www.flickr.com/photos/99861378@N00/5690411553" target="_blank" rel="noopener">my ol' jeans</a>, aesop, BY-SA 2.0</li><li><a href="https://stocksnap.io/photo/sneakers-shoes-U20YIXFQBC" target="_blank" rel="noopener">Sneakers Shoes</a>, Kristin Hardwick, CC0 1.0</li><li><a href="https://www.flickr.com/photos/45775741@N04/10617264756" target="_blank" rel="noopener">Copped. Sinuswerte nga naman. Great way to start the weekend</a>, nuevajam, BY 2.0</li><li><a href="https://www.flickr.com/photos/54922093@N06/17969879162" target="_blank" rel="noopener">Our luxury handcut leather sandals are available now. Get yo</a>, VIVOBAREFOOT, BY-SA 2.0</li><li><a href="https://www.flickr.com/photos/62344799@N00/389493829" target="_blank" rel="noopener">Patent leather sandals</a>, Kekka, BY 2.0</li><li><a href="https://www.flickr.com/photos/62997622@N03/5984352505" target="_blank" rel="noopener">yves-saint-laurent-marjorelle-leather-magenta-patent-leather</a>, queenbeeofbeverlyhills, BY 2.0</li><li><a href="https://www.flickr.com/photos/36910487@N07/4707559875" target="_blank" rel="noopener">SOLD: handtooled leather handbag with Celtic design</a>, TheLivingRoominKenmore, BY 2.0</li><li><a href="https://www.flickr.com/photos/49503154413@N01/3214240974" target="_blank" rel="noopener">Ringflash Tshirt Blank Template</a>, geishaboy500, BY 2.0</li><li><a href="https://www.flickr.com/photos/45802332@N00/2860455191" target="_blank" rel="noopener">V-fold shibori t-shirt, turquoise/emerald</a>, deb roby, BY 2.0</li><li><a href="https://www.flickr.com/photos/185449710@N03/49067949356" target="_blank" rel="noopener">Amazon Essentials Girl's Pullover Hoodie Sweatshirt</a>, Shopping Guide 7, CC0 1.0</li><li><a href="https://www.flickr.com/photos/9106303@N05/7009817703" target="_blank" rel="noopener">Hoodie</a>, Mike Licht, NotionsCapital.com, BY 2.0</li><li><a href="https://www.flickr.com/photos/85546319@N04/15600797831" target="_blank" rel="noopener">Plaid Baseball Cap</a>, Menswear Market, BY 2.0</li><li><a href="https://www.flickr.com/photos/85546319@N04/15938417431" target="_blank" rel="noopener">Polo Sport Baseball Cap / Hat</a>, Menswear Market, BY 2.0</li></ul></details>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="film.js"></script>
+</body>
+</html>

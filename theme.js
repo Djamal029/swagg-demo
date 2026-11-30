@@ -1,6 +1,6 @@
-/* Thème du visiteur (Marine par défaut), appliqué avant l'affichage. Les pastilles le changent. */
+/* Thème du visiteur (Swagg par défaut, couleurs du logo), appliqué avant l'affichage. Les pastilles le changent. */
 (function () {
-  var ok = ["marine", "minuit", "foret"], t = "marine";
+  var ok = ["swagg", "marine", "minuit", "foret"], t = "swagg";
   try { var s = localStorage.getItem("sw-theme"); if (ok.indexOf(s) !== -1) t = s; } catch (e) {}
   document.documentElement.setAttribute("data-theme", t);
   document.addEventListener("DOMContentLoaded", function () {

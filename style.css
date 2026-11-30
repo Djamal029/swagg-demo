@@ -8,6 +8,14 @@
   --ok: #7bd88f; --warn: #f2b84b; --bad: #ff6b6b; --info: #8fb8ff;
   --night: #050506; --night-line: rgba(255, 255, 255, .16); --night-ink: #ffffff; --night-muted: #9aa3ae;
 }
+/* Couleurs du logo Swagg de Paname (page Facebook officielle) : noir, rouge #c7161e, or #e9b919. */
+[data-theme="swagg"] {
+  --paper: #0d0d0d; --sheet: #171717; --sheet-2: #202020; --ink: #ffffff; --ink-2: #dcdcdc; --muted: #9a9a9a;
+  --rule: #2a2a2a; --rule-strong: #555555;
+  --accent: #e9b919; --accent-fill: #c7161e; --accent-soft: #2a1a0a; --on-accent: #ffffff;
+  --ok: #7bd88f; --warn: #e9b919; --bad: #ff6b6b; --info: #8fb8ff;
+  --night: #050505; --night-line: rgba(255, 255, 255, .16); --night-ink: #ffffff; --night-muted: #a3a3a3;
+}
 [data-theme="marine"] {
   --paper: #14213d; --sheet: #1b2b4b; --sheet-2: #22355a; --ink: #f4ede0; --ink-2: #e2d9c8; --muted: #a9b1c0;
   --rule: #2b3b59; --rule-strong: #6f7d96;
